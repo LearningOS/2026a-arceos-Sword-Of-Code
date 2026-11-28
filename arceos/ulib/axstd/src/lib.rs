@@ -62,6 +62,7 @@ pub use core::{arch, cell, cmp, hint, marker, mem, ops, ptr, slice, str};
 
 #[macro_use]
 mod macros;
+pub use macros::Color;
 
 pub mod env;
 pub mod io;

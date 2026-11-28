@@ -13,11 +13,20 @@ macro_rules! print {
     }
 }
 
+#[repr(u8)]
+pub enum Color {
+    Red = 31, Green = 32, Yellow = 33, Blue = 34, Magenta = 35, Cyan = 36, White = 37,
+}
+
 /// Prints to the standard output, with a newline.
 #[macro_export]
 macro_rules! println {
     () => { $crate::print!("\n") };
     ($($arg:tt)*) => {
-        $crate::io::__print_impl(format_args!("{}\n", format_args!($($arg)*)));
+        $crate::io::__print_impl(format_args!(
+              "\u{1B}[{}m{}\u{1B}[m\n",
+              $crate::Color::Red as u8,
+              format_args!($($arg)*),
+        ));
     }
 }
