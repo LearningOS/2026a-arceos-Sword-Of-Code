@@ -57,6 +57,10 @@ members = [
     "exercises/ramfs_rename",
 ]
 
+exclude = [
+    "axfs_ramfs",
+]
+
 [workspace.package]
 version = "0.1.0"
 authors = ["Yuekai Jia <equation618@gmail.com>"]
