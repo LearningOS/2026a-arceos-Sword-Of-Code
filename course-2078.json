@@ -2,8 +2,8 @@
   "schema": 1,
   "courseId": 2078,
   "repository": "LearningOS/2026a-arceos-Sword-Of-Code",
-  "commit": "8efd1bd85ce40e02e6f5fb2e3abe696798a59147",
-  "score": 300,
+  "commit": "7950a2cd8b6233a20ba09b62dae67c08dbdba6a9",
+  "score": 400,
   "totalScore": 600,
   "exercises": [
     {
@@ -30,9 +30,9 @@
     {
       "name": "support_hashmap",
       "max": 100,
-      "score": 0,
-      "status": "fail",
-      "exitCode": 2
+      "score": 100,
+      "status": "pass",
+      "exitCode": 0
     },
     {
       "name": "sys_map",
@@ -50,9 +50,9 @@
     }
   ],
   "student": "Sword-Of-Code",
-  "runId": "47278605811",
+  "runId": "47342289948",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
