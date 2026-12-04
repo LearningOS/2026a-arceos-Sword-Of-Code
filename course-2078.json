@@ -2,8 +2,8 @@
   "schema": 1,
   "courseId": 2078,
   "repository": "LearningOS/2026a-arceos-Sword-Of-Code",
-  "commit": "1db97089964c03c240eabecd9de57946915d5eb6",
-  "score": 200,
+  "commit": "8efd1bd85ce40e02e6f5fb2e3abe696798a59147",
+  "score": 300,
   "totalScore": 600,
   "exercises": [
     {
@@ -23,8 +23,8 @@
     {
       "name": "alt_alloc",
       "max": 100,
-      "score": 0,
-      "status": "fail",
+      "score": 100,
+      "status": "pass",
       "exitCode": 0
     },
     {
@@ -50,9 +50,9 @@
     }
   ],
   "student": "Sword-Of-Code",
-  "runId": "47130990199",
+  "runId": "47278605811",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
