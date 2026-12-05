@@ -2,7 +2,7 @@
   "schema": 1,
   "courseId": 2078,
   "repository": "LearningOS/2026a-arceos-Sword-Of-Code",
-  "commit": "d2e900d60dece7d829b95075ec810f8d8716dcfe",
+  "commit": "540d72cefe6a27637f5967e0f56c105d5a947c69",
   "score": 500,
   "totalScore": 600,
   "exercises": [
@@ -45,14 +45,14 @@
       "name": "simple_hv",
       "max": 100,
       "score": 0,
-      "status": "fail",
-      "exitCode": 0
+      "status": "timeout",
+      "exitCode": 124
     }
   ],
   "student": "Sword-Of-Code",
-  "runId": "47518451751",
+  "runId": "47530910465",
   "runAttempt": "1",
   "upload": {
-    "status": "accepted"
+    "status": "pending"
   }
 }
