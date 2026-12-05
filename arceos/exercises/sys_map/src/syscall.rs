@@ -7,6 +7,8 @@ use axerrno::LinuxError;
 use axtask::current;
 use axtask::TaskExtRef;
 use axhal::paging::MappingFlags;
+use axhal::mem::VirtAddr;
+use memory_addr::VirtAddrRange;
 use arceos_posix_api as api;
 
 const SYS_IOCTL: usize = 29;
@@ -131,16 +133,59 @@ fn handle_syscall(tf: &TrapFrame, syscall_num: usize) -> isize {
     ret
 }
 
-#[allow(unused_variables)]
+const MMAP_MIN_ADDR: usize = 0x1_0000;
+
 fn sys_mmap(
     addr: *mut usize,
     length: usize,
     prot: i32,
     flags: i32,
     fd: i32,
-    _offset: isize,
+    offset: isize,
 ) -> isize {
-    unimplemented!("no sys_mmap!");
+    syscall_body!(sys_mmap, {
+        if length == 0 {
+            return Err(LinuxError::EINVAL);
+        }
+        let prot = MmapProt::from_bits_truncate(prot);
+        let flags = MmapFlags::from_bits_truncate(flags);
+        let len = memory_addr::align_up_4k(length);
+
+        let data = if flags.contains(MmapFlags::MAP_ANONYMOUS) {
+            None
+        } else {
+            let mut buf = alloc::vec![0u8; length];
+            if api::sys_lseek(fd, offset as _, 0) < 0 {
+                return Err(LinuxError::EBADF);
+            }
+            let n = api::sys_read(fd, buf.as_mut_ptr() as _, length);
+            if n < 0 {
+                return Err(LinuxError::EBADF);
+            }
+            buf.truncate(n as usize);
+            Some(buf)
+        };
+
+        let curr = current();
+        let mut aspace = curr.task_ext().aspace.lock();
+        let vaddr = if flags.contains(MmapFlags::MAP_FIXED) {
+            VirtAddr::from(addr as usize)
+        } else {
+            let hint = VirtAddr::from((addr as usize).max(MMAP_MIN_ADDR));
+            let limit = VirtAddrRange::new(aspace.base(), aspace.end());
+            aspace
+                .find_free_area(hint, len, limit)
+                .ok_or(LinuxError::ENOMEM)?
+        };
+
+        aspace.map_alloc(vaddr, len, prot.into(), true)?;
+
+        if let Some(data) = data {
+            aspace.write(vaddr, &data)?;
+        }
+
+        Ok(vaddr.as_usize())
+    })
 }
 
 fn sys_openat(dfd: c_int, fname: *const c_char, flags: c_int, mode: api::ctypes::mode_t) -> isize {
